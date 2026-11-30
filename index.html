@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hoopz Blends // Cipher Blends OS — Instant Project Terminal</title>
+  <title>Hoopz Blends // Lagos 3D Animation, Branding &amp; Web Systems</title>
   <style>
     :root {
       --bg: #07090f;
       --panel: #0d121f;
       --border: #1e293b;
       --cyan: #00f0ff;
-      --purple: #8b5cf6;
+      --gold: #fbbf24;
       --green: #10b981;
       --text: #e2e8f0;
       --muted: #94a3b8;
@@ -27,16 +27,23 @@
     }
     .container {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 24px;
       box-shadow: 0 0 40px rgba(0, 240, 255, 0.08);
     }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
     .badge {
-      display: inline-block;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 1px;
       color: var(--cyan);
@@ -44,10 +51,39 @@
       border: 1px solid rgba(0, 240, 255, 0.3);
       padding: 4px 10px;
       border-radius: 999px;
-      margin-bottom: 12px;
+    }
+    .rating-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
     h1 { font-size: 1.65rem; margin-bottom: 6px; }
-    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
+    .action-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .outline-link {
+      text-decoration: none;
+      color: var(--text);
+      background: #090d16;
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .outline-link:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
     .tabs {
       display: flex;
       gap: 8px;
@@ -74,7 +110,7 @@
     .section.active { display: block; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -90,9 +126,13 @@
       border-color: var(--cyan);
       background: rgba(0, 240, 255, 0.06);
     }
+    .card.promo {
+      border-color: rgba(251, 191, 36, 0.45);
+    }
     .card h3 { font-size: 1rem; margin-bottom: 4px; color: #fff; }
     .card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
     .price { font-size: 0.85rem; font-weight: 700; color: var(--cyan); }
+    .promo .price { color: var(--gold); }
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -160,19 +200,33 @@
 </head>
 <body>
   <div class="container">
-    <div class="badge">LAGOS STUDIO // IKEJA &bull; IPAJA &bull; LEKKI &bull; GLOBAL</div>
+    <div class="top-bar">
+      <div class="badge">LAGOS STUDIO // IKEJA &bull; IPAJA &bull; LEKKI &bull; GLOBAL</div>
+      <div class="rating-badge">&#9733; 5.0 Rated on Google Maps</div>
+    </div>
+
     <h1>Hoopz Blends &times; Cipher Blends OS</h1>
-    <p class="subtitle">Select a service below to get an instant project estimate and send your brief directly to our Lagos studio on WhatsApp.</p>
+    <p class="subtitle">We help Lagos brands, real estate developers &amp; startups stand out with studio-grade 3D visuals, branding, and custom AI/web systems.</p>
+
+    <div class="action-links">
+      <a class="outline-link" href="https://hoopzblends.store" target="_blank" rel="noopener">🌐 View Main Website &amp; Portfolio</a>
+      <a class="outline-link" href="https://wa.me!" target="_blank" rel="noopener">🎬 Request 3D Showreel on WhatsApp</a>
+    </div>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('quote', this)">1. Instant Project Quote</button>
+      <button class="tab-btn active" onclick="switchTab('quote', this)">1. Instant Quote &amp; Free Trial</button>
       <button class="tab-btn" onclick="switchTab('haxelord', this)">2. Haxe Lord Lab (Lore Sim)</button>
     </div>
 
     <!-- TAB 1: REAL BUSINESS LEAD GENERATOR -->
     <div id="quote" class="section active">
       <div class="grid">
-        <div class="card selected" onclick="selectService(this, '3D Product Animation & Ads', 150000)">
+        <div class="card promo selected" onclick="selectService(this, 'FREE 3D / Brand Concept Preview (Door-Opener)', 0)">
+          <h3>🎁 Free Concept Preview</h3>
+          <p>Send your product photo or website link—we'll create a free quick 3D angle or UI audit.</p>
+          <div class="price">₦0 (First-Time Client Offer)</div>
+        </div>
+        <div class="card" onclick="selectService(this, '3D Product Animation & Ads', 150000)">
           <h3>3D Product Commercial</h3>
           <p>High-converting 3D renders &amp; motion ads for skincare, drinks, fashion &amp; gadgets.</p>
           <div class="price">From ₦150,000</div>
@@ -187,7 +241,7 @@
           <p>Complete visual identity, logo guidelines, packaging &amp; social launch kit.</p>
           <div class="price">From ₦100,000</div>
         </div>
-        <div class="card" onclick="selectService(this, 'Custom Website / Web App', 200000)">
+        <div class="card" onclick="selectService(this, 'Custom Website / AI Web System', 200000)">
           <h3>Website &amp; AI Web Systems</h3>
           <p>Fast business websites, interactive 3D web experiences &amp; custom AI tools.</p>
           <div class="price">From ₦200,000</div>
@@ -199,16 +253,16 @@
           <option value="Standard Delivery (7–14 Days)">Standard Delivery (7–14 Days)</option>
           <option value="Express Rush (+30% Priority)">Express Rush Delivery (+30%)</option>
         </select>
-        <input type="text" id="brandName" placeholder="Your Name or Brand (Optional)" oninput="updateSummary()" />
+        <input type="text" id="brandName" placeholder="Your Name, Brand, or Lagos Area (e.g., Ikeja)" oninput="updateSummary()" />
       </div>
 
       <div class="summary-box">
-        <p id="summaryText">Selected: <strong>3D Product Animation &amp; Ads</strong> &bull; Standard Delivery (7–14 Days)</p>
-        <div class="summary-total" id="summaryPrice">Estimated Starting Budget: ₦150,000</div>
+        <p id="summaryText">Selected: <strong>FREE 3D / Brand Concept Preview (Door-Opener)</strong></p>
+        <div class="summary-total" id="summaryPrice">Estimated Starting Budget: ₦0 (Free Trial)</div>
       </div>
 
       <a id="waLink" class="wa-btn" href="#" target="_blank" rel="noopener">
-        📲 Send Project Brief to Hoopz Blends WhatsApp
+        📲 Send Request to Hoopz Blends WhatsApp (+234 802 802 8038)
       </a>
     </div>
 
@@ -225,57 +279,14 @@ Click "Scan Sector" to detect hostile entities that prey on humans.</div>
     </div>
 
     <div class="footer">
-      <span>📍 36 Egba St, Onilekere, Ikeja &bull; Ipaja, Lagos</span>
-      <span>📞 WhatsApp: +234 802 802 8038</span>
+      <span>📍 36 Egba St, Onilekere, Ikeja &bull; Abesan Estate, Ipaja, Lagos</span>
+      <span>📞 Direct: +234 802 802 8038</span>
     </div>
   </div>
 
   <script>
-    let currentService = "3D Product Animation & Ads";
-    let basePrice = 150000;
+    let currentService = "FREE 3D / Brand Concept Preview (Door-Opener)";
+    let basePrice = 0;
 
     function switchTab(id, btn) {
       document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    function selectService(card, name, price) {
-      document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
-      card.classList.add('selected');
-      currentService = name;
-      basePrice = price;
-      updateSummary();
-    }
-
-    function updateSummary() {
-      const timeline = document.getElementById('timeline').value;
-      const brand = document.getElementById('brandName').value.trim();
-      const isRush = timeline.includes('Express');
-      const finalPrice = isRush ? Math.round(basePrice * 1.3) : basePrice;
-
-      document.getElementById('summaryText').innerHTML =
-        `Selected: <strong>${currentService}</strong> &bull; ${timeline}`;
-      document.getElementById('summaryPrice').textContent =
-        `Estimated Starting Budget: ₦${finalPrice.toLocaleString()}`;
-
-      const intro = brand ? `Hello Hoopz Blends, I'm ${brand}.` : `Hello Hoopz Blends!`;
-      const msg = `${intro} I used your Cipher Blends OS Estimator and would like to start a project:\n\n` +
-                  `• Service: ${currentService}\n` +
-                  `• Timeline: ${timeline}\n` +
-                  `• Est. Starting Budget: ₦${finalPrice.toLocaleString()}\n\n` +
-                  `How soon can we get started?`;
-
-      document.getElementById('waLink').href =
-        `https://wa.me{encodeURIComponent(msg)}`;
-    }
-
-    const term = document.getElementById('termOutput');
-    function runScan() {
-      term.textContent += `\n\n[SCANNING LAGOS SECTOR...]\n` +
-        `✅ ENT-01 (Civilian Construct) -> Safe\n` +
-        `⚠️ ENT-07 (Apex Predatory Host) -> HOSTILE (Hunts Humans)\n` +
-        `✅ ENT-22 (Ajeh AI Ally Node) -> Verified Safe`;
-    }
-    function runPurge() {
