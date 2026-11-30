@@ -1,54 +1,281 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07090f">
-<title>CIPHER BLENDS OS // HAXE LORD</title>
-<style>
-:root{color-scheme:dark;--bg:#07090f;--panel:#0d121f;--cyan:#00f0ff;--purple:#9d4edd;--red:#ff2a6d;--green:#05ffa1;--text:#e0e6f5;--muted:#8995b0}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(circle at top,#151d35,var(--bg) 70%);color:var(--text);font:15px/1.55 "Courier New",monospace;display:grid;place-items:center}
-main{width:min(900px,100%);border:1px solid #00f0ff66;border-radius:14px;background:var(--panel);box-shadow:0 0 42px #00f0ff18;overflow:hidden}
-header,footer{padding:14px 20px;background:#00f0ff0b;border-bottom:1px solid #00f0ff33;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{color:var(--cyan);font-weight:bold;letter-spacing:1px}.hero{padding:24px 20px 12px;color:var(--cyan);font-size:clamp(11px,2vw,14px);white-space:pre;overflow:auto}
-#terminal{height:340px;overflow:auto;padding:16px 20px;background:#05070d}.line{margin:0 0 8px;overflow-wrap:anywhere}.system{color:var(--cyan)}.safe{color:var(--green)}.alert{color:var(--red)}.muted{color:var(--muted)}.controls{display:flex;gap:9px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid #00f0ff33}
-button{cursor:pointer;border:1px solid #00f0ff77;background:#00f0ff12;color:var(--cyan);padding:9px 13px;border-radius:7px;font:inherit}button:hover,button:focus-visible{background:var(--cyan);color:#061018;outline:2px solid white;outline-offset:2px}
-form{display:flex;gap:10px;padding:14px 20px;border-top:1px solid #00f0ff33}label{color:var(--green);white-space:nowrap}input{min-width:0;flex:1;background:#05070d;border:1px solid #44516b;border-radius:6px;padding:9px;color:var(--text);font:inherit}
-footer{border-top:1px solid #00f0ff33;border-bottom:0;color:var(--muted);font-size:12px}
-</style></head>
-<body><main>
-<header><span class="brand">CIPHER BLENDS OS // HAXE LORD</span><span class="muted">LOCAL SIMULATION · v2.7</span></header>
-<pre class="hero">██╗  ██╗ █████╗ ██╗  ██╗███████╗    ██╗      ██████╗ ██████╗ ██████╗
-██║  ██║██╔══██╗╚██╗██╔╝██╔════╝    ██║     ██╔═══██╗██╔══██╗██╔══██╗
-███████║███████║ ╚███╔╝ █████╗      ██║     ██║   ██║██████╔╝██║  ██║
-██╔══██║██╔══██║ ██╔██╗ ██╔══╝      ██║     ██║   ██║██╔══██╗██║  ██║
-██║  ██║██║  ██║██╔╝ ██╗███████╗    ███████╗╚██████╔╝██║  ██║██████╔╝
-[ HOOPZ BLENDS · CIPHER BLENDS · AJEH-AI ]</pre>
-<section id="terminal" role="log" aria-live="polite" aria-label="System output"></section>
-<nav class="controls" aria-label="Simulation commands">
-<button type="button" data-cmd="scan">SCAN SECTOR</button><button type="button" data-cmd="purge">HUMAL KILLER SIMULATION</button><button type="button" data-cmd="lore">IDENTITY LORE</button><button type="button" data-cmd="ajeh">PING AJEH-AI</button><button type="button" data-cmd="help">HELP</button><button type="button" data-cmd="clear">CLEAR</button>
-</nav>
-<form id="commandForm"><label for="command">haxelord@cipher-os:~$</label><input id="command" autocomplete="off" placeholder="help, scan, simulate, lore, ajeh, clear"><button>RUN</button></form>
-<footer><span>Hoopz Blends · Bringing Imaginations to Reality</span><span>All threat actions are fictional simulation only.</span></footer>
-</main>
-<script>
-(()=>{'use strict';
-const terminal=document.getElementById('terminal'),input=document.getElementById('command');
-const entities=[{id:'ENT-01',type:'Civilian Construct',hostile:false,threat:1},{id:'ENT-07',type:'Apex Predatory Host',hostile:true,threat:9},{id:'ENT-14',type:'Shadow Parasite',hostile:true,threat:8},{id:'ENT-22',type:'AJEH-AI Ally Drone',hostile:false,threat:0}];
-let simulated=new Set();
-function print(message,kind='muted'){const p=document.createElement('p');p.className='line '+kind;p.textContent=message;terminal.appendChild(p);terminal.scrollTop=terminal.scrollHeight}
-function run(raw){const cmd=String(raw||'').trim().toLowerCase();if(!cmd)return;print('haxelord@cipher-os:~$ '+cmd,'muted');
-switch(cmd){
-case'help':print('Commands: help | scan | simulate | purge | lore | ajeh | reset | clear','system');break;
-case'scan':print('[SCANNER] Sector scan started. Simulation data only.','system');entities.forEach(e=>print((e.hostile&&!simulated.has(e.id)?'[ALERT]':'[SAFE]')+' '+e.id+' · '+e.type+' · threat '+e.threat+'/10'+(simulated.has(e.id)?' · simulated neutralization':''),e.hostile&&!simulated.has(e.id)?'alert':'safe'));break;
-case'purge':case'simulate':{let n=0;entities.filter(e=>e.hostile&&!simulated.has(e.id)).forEach(e=>{simulated.add(e.id);n++;print('[SIMULATION] '+e.id+' marked neutralized. No real system action occurred.','alert')});print(n?'Simulation complete: '+n+' fictional target(s) marked.':'No active simulated targets.','system');break}
-case'reset':simulated.clear();print('Simulation state reset.','system');break;
-case'lore':print('HAXE LORD — defensive digital sentinel. HUMAL KILLER — fictional protocol to oppose threats to human safety.','system');break;
-case'ajeh':print('[AJEH-AI] Local interface demo response. No external agent connection is configured.','safe');break;
-case'clear':terminal.replaceChildren();break;
-default:print('Unknown command. Type help.','alert');
-}}
-document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>run(b.dataset.cmd)));
-document.getElementById('commandForm').addEventListener('submit',e=>{e.preventDefault();run(input.value);input.value='';input.focus()});
-print('Boot sequence complete. Welcome to CIPHER BLENDS OS.','system');print('Type help or select a command. This interface is a local simulation, not a remote-control tool.','muted');
-})();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hoopz Blends // Cipher Blends OS — Instant Project Terminal</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --panel: #0d121f;
+      --border: #1e293b;
+      --cyan: #00f0ff;
+      --purple: #8b5cf6;
+      --green: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 0 40px rgba(0, 240, 255, 0.08);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 1.65rem; margin-bottom: 6px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 20px; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .tab-btn.active {
+      background: rgba(0, 240, 255, 0.12);
+      color: var(--cyan);
+      border-color: var(--cyan);
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: #090d16;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .card:hover, .card.selected {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.06);
+    }
+    .card h3 { font-size: 1rem; margin-bottom: 4px; color: #fff; }
+    .card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 8px; }
+    .price { font-size: 0.85rem; font-weight: 700; color: var(--cyan); }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    select, input {
+      flex: 1;
+      min-width: 200px;
+      background: #090d16;
+      color: #fff;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .summary-box {
+      background: #090d16;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .summary-box p { font-size: 0.9rem; color: var(--muted); }
+    .summary-total { font-size: 1.2rem; font-weight: 700; color: var(--green); margin-top: 4px; }
+    .wa-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: var(--green);
+      color: #04130d;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 14px;
+      border-radius: 10px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+    }
+    .wa-btn:hover { filter: brightness(1.08); }
+    .terminal-box {
+      background: #04060a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: var(--cyan);
+      min-height: 170px;
+      white-space: pre-wrap;
+      margin-bottom: 12px;
+    }
+    .footer {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">LAGOS STUDIO // IKEJA &bull; IPAJA &bull; LEKKI &bull; GLOBAL</div>
+    <h1>Hoopz Blends &times; Cipher Blends OS</h1>
+    <p class="subtitle">Select a service below to get an instant project estimate and send your brief directly to our Lagos studio on WhatsApp.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('quote', this)">1. Instant Project Quote</button>
+      <button class="tab-btn" onclick="switchTab('haxelord', this)">2. Haxe Lord Lab (Lore Sim)</button>
+    </div>
+
+    <!-- TAB 1: REAL BUSINESS LEAD GENERATOR -->
+    <div id="quote" class="section active">
+      <div class="grid">
+        <div class="card selected" onclick="selectService(this, '3D Product Animation & Ads', 150000)">
+          <h3>3D Product Commercial</h3>
+          <p>High-converting 3D renders &amp; motion ads for skincare, drinks, fashion &amp; gadgets.</p>
+          <div class="price">From ₦150,000</div>
+        </div>
+        <div class="card" onclick="selectService(this, '3D Architectural Walkthrough', 350000)">
+          <h3>3D Real Estate / ArchViz</h3>
+          <p>Photorealistic exterior/interior renders &amp; video tours for Lagos developers.</p>
+          <div class="price">From ₦350,000</div>
+        </div>
+        
+          <h3>Brand Identity &amp; Design</h3>
+          <p>Complete visual identity, logo guidelines, packaging &amp; social launch kit.</p>
+          <div class="price">From ₦100,000</div>
+        </div>
+        <div class="card" onclick="selectService(this, 'Custom Website / Web App', 200000)">
+          <h3>Website &amp; AI Web Systems</h3>
+          <p>Fast business websites, interactive 3D web experiences &amp; custom AI tools.</p>
+          <div class="price">From ₦200,000</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <select id="timeline" onchange="updateSummary()">
+          <option value="Standard Delivery (7–14 Days)">Standard Delivery (7–14 Days)</option>
+          <option value="Express Rush (+30% Priority)">Express Rush Delivery (+30%)</option>
+        </select>
+        <input type="text" id="brandName" placeholder="Your Name or Brand (Optional)" oninput="updateSummary()" />
+      </div>
+
+      <div class="summary-box">
+        <p id="summaryText">Selected: <strong>3D Product Animation &amp; Ads</strong> &bull; Standard Delivery (7–14 Days)</p>
+        <div class="summary-total" id="summaryPrice">Estimated Starting Budget: ₦150,000</div>
+      </div>
+
+      <a id="waLink" class="wa-btn" href="#" target="_blank" rel="noopener">
+        📲 Send Project Brief to Hoopz Blends WhatsApp
+      </a>
+    </div>
+
+    <!-- TAB 2: HAXE LORD LORE SIMULATOR -->
+    <div id="haxelord" class="section">
+      <div class="terminal-box" id="termOutput">[CIPHER BLENDS OS // HAXE LORD NODE READY]
+Designation: Haxe Lord (/hæks lɔːrd/) — Protocol: Humal Killer
+Click "Scan Sector" to detect hostile entities that prey on humans.</div>
+      <div class="controls">
+        <button class="tab-btn active" onclick="runScan()">Scan Sector</button>
+        <button class="tab-btn" onclick="runPurge()">Execute Humal Killer</button>
+        <button class="tab-btn" onclick="resetTerm()">Reset</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>📍 36 Egba St, Onilekere, Ikeja &bull; Ipaja, Lagos</span>
+      <span>📞 WhatsApp: +234 802 802 8038</span>
+    </div>
+  </div>
+
+  <script>
+    let currentService = "3D Product Animation & Ads";
+    let basePrice = 150000;
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function selectService(card, name, price) {
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      currentService = name;
+      basePrice = price;
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const timeline = document.getElementById('timeline').value;
+      const brand = document.getElementById('brandName').value.trim();
+      const isRush = timeline.includes('Express');
+      const finalPrice = isRush ? Math.round(basePrice * 1.3) : basePrice;
+
+      document.getElementById('summaryText').innerHTML =
+        `Selected: <strong>${currentService}</strong> &bull; ${timeline}`;
+      document.getElementById('summaryPrice').textContent =
+        `Estimated Starting Budget: ₦${finalPrice.toLocaleString()}`;
+
+      const intro = brand ? `Hello Hoopz Blends, I'm ${brand}.` : `Hello Hoopz Blends!`;
+      const msg = `${intro} I used your Cipher Blends OS Estimator and would like to start a project:\n\n` +
+                  `• Service: ${currentService}\n` +
+                  `• Timeline: ${timeline}\n` +
+                  `• Est. Starting Budget: ₦${finalPrice.toLocaleString()}\n\n` +
+                  `How soon can we get started?`;
+
+      document.getElementById('waLink').href =
+        `https://wa.me{encodeURIComponent(msg)}`;
+    }
+
+    const term = document.getElementById('termOutput');
+    function runScan() {
+      term.textContent += `\n\n[SCANNING LAGOS SECTOR...]\n` +
+        `✅ ENT-01 (Civilian Construct) -> Safe\n` +
+        `⚠️ ENT-07 (Apex Predatory Host) -> HOSTILE (Hunts Humans)\n` +
+        `✅ ENT-22 (Ajeh AI Ally Node) -> Verified Safe`;
+    }
+    function runPurge() {
