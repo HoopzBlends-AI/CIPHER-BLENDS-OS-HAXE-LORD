@@ -1,6 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
+<head><!DOCTYPE html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CIPHER BLENDS OS // HAXE LORD &amp; HOOPZ 3D</title>
+  <script src="https://cloudflare.com"></script>
+  <style>
+    :root {
+      --bg: #03050a;
+      --glass: rgba(10, 15, 28, 0.78);
+      --border: rgba(0, 240, 255, 0.25);
+      --cyan: #00f0ff;
+      --purple: #9d4edd;
+      --red: #ff2a5f;
+      --green: #00ff9d;
+      --text: #e2e8f0;
+      --muted: #7c8ba1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+    body, html {
+      width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: 'Courier New', Courier, monospace;
+    }
+    #bg-canvas {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      z-index: 0;
+    }
+    .hud-overlay {
+      position: relative; z-index: 10;
+      display: flex; flex-direction: column; justify-content: space-between;
+      height: 100vh; padding: 16px; pointer-events: none;
+    }
+    .top-bar, .dock, .window { pointer-events: auto; }
+    .top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--glass); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 18px; font-size: 0.85rem;
+    }
+    .brand-title { font-weight: 900; letter-spacing: 2px; color: var(--cyan); }
+    .status-pill {
+      display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.78rem;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 8px var(--green); display: inline-block;
+    }
+    .workspace {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 16px 0; overflow: hidden;
+    }
+    .window {
+      display: none; width: 100%; max-width: 840px; max-height: 76vh;
+      background: var(--glass); backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 0 50px rgba(0, 240, 255, 0.12);
+      flex-direction: column; overflow: hidden;
+      animation: bootWin 0.25s ease-out;
+    }
+    .window.active { display: flex; }
+    @keyframes bootWin {
+      from { opacity: 0; transform: scale(0.96) translateY(10px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .win-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 18px; background: rgba(0, 240, 255, 0.06);
+      border-bottom: 1px solid var(--border);
+    }
+    .win-title { font-weight: 700; color: var(--cyan); letter-spacing: 1px; font-size: 0.9rem; }
+    .win-close {
+      background: transparent; border: 1px solid var(--red); color: var(--red);
+      padding: 2px 10px; border-radius: 4px; cursor: pointer; font-family: inherit;
+    }
+    .win-body { padding: 20px; overflow-y: auto; flex: 1; }
+    .dock {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+      background: var(--glass); backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 16px; margin: 0 auto;
+    }
+    .dock-btn {
+      background: rgba(255, 255, 255, 0.03); color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 10px 16px; border-radius: 8px; cursor: pointer;
+      font-family: inherit; font-weight: 700; font-size: 0.82rem;
+      transition: 0.2s; display: flex; align-items: center; gap: 6px;
+    }
+    .dock-btn:hover, .dock-btn.active {
+      border-color: var(--cyan); color: var(--cyan);
+      box-shadow: 0 0 15px rgba(0, 240, 255, 0.25);
+      transform: translateY(-2px);
+    }
+    .dock-btn.wa-dock { border-color: var(--green); color: var(--green); }
+    /* Controls & Inputs */
+    .btn {
+      background: rgba(0, 240, 255, 0.12); color: var(--cyan);
+      border: 1px solid var(--cyan); padding: 9px 16px; border-radius: 6px;
+      cursor: pointer; font-family: inherit; font-weight: 700; font-size: 0.82rem;
+    }
+    .btn:hover { background: var(--cyan); color: #000; }
+    .btn-red { border-color: var(--red); color: var(--red); background: rgba(255, 42, 95, 0.12); }
+    .btn-red:hover { background: var(--red); color: #fff; }
+    input, textarea, select {
+      width: 100%; background: rgba(0, 0, 0, 0.55); color: #fff;
+      border: 1px solid var(--border); border-radius: 6px; padding: 10px;
+      font-family: inherit; font-size: 0.88rem; margin-bottom: 12px; user-select: text;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .panel-box {
+      background: rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px; padding: 14px;
+    }
+    /* Game Canvas */
+    #game-canvas {
+      width: 100%; height: 260px; background: #020308;
+      border: 1px solid var(--cyan); border-radius: 8px; display: block; cursor: crosshair;
+    }
+    /* AI Chat */
+    .chat-log {
+      height: 210px; overflow-y: auto; background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      margin-bottom: 12px; font-size: 0.85rem; line-height: 1.5; user-select: text;
+    }
+    .msg-ai { color: var(--cyan); margin-bottom: 8px; }
+    .msg-user { color: var(--green); margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+  <!-- LIVE 3D ENGINE BACKGROUND -->
+  <canvas id="bg-canvas"></canvas>
+
+  <div class="hud-overlay">
+    <!-- TOP OS BAR -->
+    <div class="top-bar">
+      <div class="brand-title">CIPHER BLENDS OS // v4.0</div>
+      <div class="status-pill">
+        <span><i class="dot"></i> NODE: LAGOS-IKEJA</span>
+        <span id="clock">00:00:00</span>
+      </div>
+    </div>
+
+    <!-- CENTER WORKSPACE -->
+    <div class="workspace">
+      <!-- WINDOW 1: 3D VIEWPORT CONTROLLER -->
+      <div id="win-3d" class="window">
+        <div class="win-header">
+          <span class="win-title">🔷 HOOPZ BLENDS // REAL-TIME 3D SHADER CORE</span>
+          <button class="win-close" onclick="closeAll()">ESC</button>
+        </div>
+        <div class="win-body">
+          <p style="margin-bottom:14px; color:var(--muted);">
+            Interactive WebGL / Three.js core running live behind your OS. Drag anywhere on the background to orbit the mesh, or switch geometry &amp; shader states below:
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px;">
+            <button class="btn" onclick="setShape('torus')">Cyber Torus Knot</button>
+            <button class="btn" onclick="setShape('icosa')">Quantum Icosahedron</button>
+            <button class="btn" onclick="setShape('octa')">Haxe Blade Crystal</button>
+            <button class="btn" onclick="toggleWireframe()">Toggle Wireframe / Solid</button>
+            <button class="btn" onclick="cycleColor()">Shift Neon Frequency</button>
+          </div>
+          <div class="panel-box">
+            <strong style="color:var(--cyan);">HOOPZ BLENDS 3D &amp; VFX STUDIO (LAGOS)</strong>
+            <p style="font-size:0.84rem; color:var(--muted); margin-top:6px;">
+              We build cinema-grade 3D product commercials, architectural walkthroughs, interactive web experiences, and brand systems.
+            </p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="https://hoopzblends.store" target="_blank" rel="noopener" style="text-decoration:none;">Launch HoopzBlends.store</a>
+              <a class="btn" href="https://wa.me!" target="_blank" rel="noopener" style="text-decoration:none; border-color:var(--green); color:var(--green);">Start a Project on WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOW 2: WORKING CIPHER SECURITY SUITE -->
+      <div id="win-sec" class="window">
+        <div class="win-header">
+          <span class="win-title">🔐 CIPHER LAB // CRYPTO &amp; PASSWORD AUDIT SUITE</span>
+          <button class="win-close" onclick="closeAll()">ESC</button>
+        </div>
+        <div class="win-body grid-2">
+          <div class="panel-box">
+            <h4 style="color:var(--cyan); margin-bottom:8px;">1. Password Crack-Time Analyzer</h4>
+            <input type="text" id="pw-input" placeholder="Type a password to test strength..." oninput="analyzePassword()" />
+            <div id="pw-result" style="font-size:0.82rem; color:var(--muted);">Awaiting input...</div>
+          </div>
+          <div class="panel-box">
+            <h4 style="color:var(--purple); margin-bottom:8px;">2. Cipher Text Scramble / Unscramble</h4>
+            <textarea id="cipher-text" rows="2" placeholder="Enter secret message..."></textarea>
+            <input type="number" id="cipher-shift" value="7" min="1" max="25" placeholder="Shift Key (1-25)" />
+            <div style="display:flex; gap:8px;">
+              <button class="btn" onclick="runCipher(true)">Encrypt</button>
+              <button class="btn" onclick="runCipher(false)">Decrypt</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOW 3: AJEH AI NEURAL TERMINAL -->
+      <div id="win-ai" class="window">
+        <div class="win-header">
+          <span class="win-title">🧠 AJEH AI // LAGOS NEURAL ASSISTANT</span>
+          <button class="win-close" onclick="closeAll()">ESC</button>
+        </div>
+        <div class="win-body">
+          <div class="chat-log" id="chat-log">
+            <div class="msg-ai">[AJEH AI]: How far! Welcome to Cipher Blends OS. Ask me anything about 3D animation, cybersecurity, Haxe Lord lore, or how Hoopz Blends can build your brand or website.</div>
+          </div>
+
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hoopz Blends // Lagos 3D Animation, Branding &amp; Web Systems</title>
