@@ -1,0 +1,21 @@
+services:
+  signaling:
+    build:
+      context: ../signaling-server
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "8080"
+      # Provide secrets through a protected .env file or secret manager.
+      # Never commit real secrets to source control.
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in your environment}
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - path: ./.env
+        required: false
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
