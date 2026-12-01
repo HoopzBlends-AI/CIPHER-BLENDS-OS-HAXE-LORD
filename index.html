@@ -516,7 +516,10 @@
       const box = document.getElementById('chatBox');
       const q = input.value.trim();
       if (!q) return;
-      const userMessage = document.createElement('div');\n      userMessage.className = 'msg-user';\n      userMessage.textContent = '[YOU]: ' + q;\n      box.appendChild(userMessage);
+      const userMessage = document.createElement('div');
+      userMessage.className = 'msg-user';
+      userMessage.textContent = '[YOU]: ' + q;
+      box.appendChild(userMessage);
       input.value = '';
 
       const low = q.toLowerCase();
@@ -528,7 +531,10 @@
       } else if (low.includes('location') || low.includes('lagos') || low.includes('where')) {
         reply = "Hoopz Blends and Cipher Blends serve clients in Lagos and remotely. Contact us to arrange an appointment or discuss your project.";
       }
-      const aiMessage = document.createElement('div');\n      aiMessage.className = 'msg-ai';\n      aiMessage.textContent = '[AJEH DEMO]: ' + reply;\n      box.appendChild(aiMessage);
+      const aiMessage = document.createElement('div');
+      aiMessage.className = 'msg-ai';
+      aiMessage.textContent = '[AJEH DEMO]: ' + reply;
+      box.appendChild(aiMessage);
       box.scrollTop = box.scrollHeight;
     }
   </script>
