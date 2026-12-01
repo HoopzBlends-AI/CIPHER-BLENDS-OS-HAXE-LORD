@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CIPHER BLENDS OS v4.5 // HAXE LORD & HOOPZ 3D</title>
+  <title>CIPHER BLENDS OS | Haxe Lord — Interactive Prototype</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
@@ -189,13 +189,23 @@
     }
     .dock a { color: var(--text); text-decoration: none; font-weight: 600; }
     .dock a:hover { color: var(--cyan); }
+
+    @media (max-width: 720px) {
+      .desktop { grid-template-columns: minmax(0, 1fr); padding: 0 12px 110px; }
+      .os-bar { padding: 10px 12px; font-size: 0.75rem; }
+      .dock { width: calc(100% - 24px); left: 12px; transform: none; justify-content: center; flex-wrap: wrap; border-radius: 12px; font-size: 0.72rem; }
+      .win-body { padding: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    }
   </style>
 </head>
 <body>
   <canvas id="bg-canvas"></canvas>
 
   <header class="os-bar">
-    <div class="os-brand">CIPHER BLENDS OS // v4.5</div>
+    <div class="os-brand">CIPHER BLENDS OS // PROTOTYPE</div>
     <div class="os-status">● NODE: LAGOS-IKEJA &amp; IPAJA</div>
     <div id="lagos-clock">WAT --:--:--</div>
   </header>
@@ -219,7 +229,7 @@
         <p class="desc" style="color:#fff;font-weight:600;margin-top:4px;">HOOPZ BLENDS 3D &amp; VFX STUDIO (LAGOS)</p>
         <p class="desc">Cinema-grade 3D product commercials, architectural walkthroughs, branding &amp; interactive web systems.</p>
         <div class="btn-row">
-          <a class="cta-link" href="https://hoopzblends.store" target="_blank" rel="noopener">🌐 HoopzBlends.store</a>
+          <a class="cta-link" href="https://hbxos02.netlify.app" target="_blank" rel="noopener">🌐 Hoopz Blends Portfolio</a>
           <a class="cta-link cta-wa" href="https://wa.me/2348028028038?text=Hello%20Hoopz%20Blends!%20I%20just%20tested%20Cipher%20Blends%20OS%20and%20want%20to%20discuss%20a%203D%20or%20web%20project." target="_blank" rel="noopener">📲 WhatsApp Studio</a>
         </div>
       </div>
@@ -238,7 +248,7 @@
         </div>
         <canvas id="gameCanvas" width="400" height="210"></canvas>
         <div class="btn-row" style="justify-content:space-between;align-items:center;">
-          <span class="desc">Click/tap red Hostiles before they breach!</span>
+          <span class="desc">Arcade simulation only — no real threat detection.</span>
           <button onclick="startGame()">▶ Launch / Reset Wave</button>
         </div>
       </div>
@@ -251,11 +261,11 @@
         <span class="win-badge">TOOLS</span>
       </div>
       <div class="win-body">
-        <p class="desc"><strong>1. Password Entropy &amp; Crack-Time Analyzer</strong></p>
-        <input type="text" id="pwInput" placeholder="Type a password to test strength..." oninput="auditPassword()" />
+        <p class="desc"><strong>1. Password pattern estimator</strong></p><p class="desc">Educational estimate only. Do not enter a real or reused password. No password is sent to a server by this demo.</p>
+        <input type="password" id="pwInput" autocomplete="off" spellcheck="false" placeholder="Enter a sample password (not a real one)..." oninput="auditPassword()" />
         <div class="readout" id="pwResult">Awaiting password input...</div>
 
-        <p class="desc"><strong>2. Cipher Text Scrambler (Shift Cipher)</strong></p>
+        <p class="desc"><strong>2. Caesar shift cipher (learning demo)</strong></p><p class="desc">This classical cipher is not secure encryption. Never use it to protect real information.</p>
         <div style="display:flex;gap:8px;">
           <input type="text" id="cipherText" placeholder="Enter secret message..." />
           <input type="number" id="cipherShift" value="7" min="1" max="25" style="width:72px;" />
@@ -271,12 +281,12 @@
     <!-- WINDOW 4: AJEH AI NEURAL ASSISTANT -->
     <section class="window">
       <div class="win-header">
-        <span>🧠 AJEH AI // LAGOS NEURAL ASSISTANT</span>
-        <span class="win-badge">ONLINE</span>
+        <span>🧠 AJEH // ASSISTANT INTERFACE DEMO</span>
+        <span class="win-badge">DEMO MODE</span>
       </div>
       <div class="win-body">
         <div class="chat-box" id="chatBox">
-          <div class="msg-ai"><strong>[AJEH AI]:</strong> How far! Welcome to Cipher Blends OS. Ask me about 3D animation pricing, Haxe Lord lore, or our Lagos studio.</div>
+          <div class="msg-ai"><strong>[AJEH DEMO]:</strong> Welcome to Cipher Blends OS. This interface currently uses sample responses; it is not connected to a live AI model.</div>
         </div>
         <div class="btn-row">
           <button onclick="quickAsk('3D pricing')">3D Pricing</button>
@@ -482,7 +492,7 @@
       if (entropy >= 80) rating = 'FORTRESS (Centuries to crack)';
       else if (entropy >= 55) rating = 'STRONG (Years to crack)';
       else if (entropy >= 36) rating = 'MODERATE (Hours/Days to crack)';
-      out.textContent = `Length: ${pw.length} | Entropy: ${entropy} bits -> ${rating}`;
+      out.textContent = `Length: ${pw.length} | Rough character-set estimate: ${entropy} bits -> ${rating}. This is not a crack-time prediction.`;
     }
 
     function runCipher(encrypt) {
@@ -506,19 +516,19 @@
       const box = document.getElementById('chatBox');
       const q = input.value.trim();
       if (!q) return;
-      box.innerHTML += `<div class="msg-user"><strong>[YOU]:</strong> ${q}</div>`;
+      const userMessage = document.createElement('div');\n      userMessage.className = 'msg-user';\n      userMessage.textContent = '[YOU]: ' + q;\n      box.appendChild(userMessage);
       input.value = '';
 
       const low = q.toLowerCase();
       let reply = "Ajeh! We build 3D product animations, real estate walkthroughs, branding, and AI web apps in Lagos. Tap WhatsApp (+234 802 802 8038) to start!";
       if (low.includes('price') || low.includes('pricing') || low.includes('cost')) {
-        reply = "3D product commercials start from ₦150k, Brand Identity from ₦100k, Websites/AI apps from ₦200k, and Real Estate 3D from ₦350k. Message +234 802 802 8038 for a custom quote!";
+        reply = "Pricing depends on scope and deliverables. Contact Hoopz Blends on WhatsApp for a current, project-specific quotation.";
       } else if (low.includes('haxe') || low.includes('humal') || low.includes('lore')) {
         reply = "Haxe Lord (/hæks lɔːrd/) commands the Humal Killer protocol—built in Haxe to neutralize hostile entities threatening humanity. Test your reflexes in the Arcade window!";
       } else if (low.includes('location') || low.includes('lagos') || low.includes('where')) {
-        reply = "Hoopz Blends & Cipher Blends OS operate out of 36 Egba St, Onilekere (Cement Bus-Stop, Ikeja) and Abesan Estate, Ipaja, Lagos—serving clients across Lekki, VI & worldwide.";
+        reply = "Hoopz Blends and Cipher Blends serve clients in Lagos and remotely. Contact us to arrange an appointment or discuss your project.";
       }
-      box.innerHTML += `<div class="msg-ai"><strong>[AJEH AI]:</strong> ${reply}</div>`;
+      const aiMessage = document.createElement('div');\n      aiMessage.className = 'msg-ai';\n      aiMessage.textContent = '[AJEH DEMO]: ' + reply;\n      box.appendChild(aiMessage);
       box.scrollTop = box.scrollHeight;
     }
   </script>
